@@ -6,8 +6,8 @@ import { useLocale, useTranslations } from "@/lib/i18n/locale-provider";
 import { LanguageToggle } from "./language-toggle";
 
 const CV_PDF = {
-  en: "/English_OceanOu_CV.pdf",
-  zh: "/English_OceanOu_CV.pdf",
+  en: "/OceanOu_Product_Designer_CV.pdf",
+  zh: "/OceanOu_Product_Designer_CV.pdf",
 } as const;
 
 const navLinks = [
