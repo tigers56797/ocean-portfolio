@@ -109,6 +109,12 @@ export const projects: Project[] = [
         blocks: [
           {
             type: "image",
+            src: "/images/kodo/Kodo 端到端產品設計流程.png",
+            alt: "Kodo 端到端產品設計流程",
+            caption: "端到端產品設計流程",
+          },
+          {
+            type: "image",
             src: "/images/kodo/introduce-kodo.png",
             alt: "Kodo 動 — 介紹",
             caption: "Kodo Projects",
@@ -194,9 +200,39 @@ export const projects: Project[] = [
         blocks: [
           {
             type: "image",
-            src: "/images/kodo/kodo guideline.png",
-            alt: "Kodo 動 — UI screens",
-            caption: "Kodo Projects",
+            src: "/images/kodo/Kodo 品牌識別與 Logo 規範 Infographic.png",
+            alt: "Kodo 品牌識別與 Logo 規範",
+            caption: "品牌識別與 Logo 規範",
+          },
+          {
+            type: "image",
+            src: "/images/kodo/Kodo 設計系統與 Token 架構.png",
+            alt: "Kodo 設計系統與 Token 架構",
+            caption: "設計系統與 Token 架構",
+          },
+          {
+            type: "image",
+            src: "/images/kodo/Kodo 設計準則與決策總覽.png",
+            alt: "Kodo 設計準則與決策總覽",
+            caption: "設計準則與決策總覽",
+          },
+          {
+            type: "image",
+            src: "/images/kodo/Kodo AI 協作產品設計案例研究.png",
+            alt: "Kodo AI 協作產品設計案例研究",
+            caption: "AI 協作產品設計案例研究",
+          },
+          {
+            type: "image",
+            src: "/images/kodo/Kodo例外情境與團隊協作.png",
+            alt: "Kodo例外情境與團隊協作",
+            caption: "例外情境與團隊協作",
+          },
+          {
+            type: "image",
+            src: "/images/kodo/Kodo 響應式設計與工程交付.png",
+            alt: "Kodo 響應式設計與工程交付",
+            caption: "響應式設計與工程交付",
           },
           {
             type: "image",
