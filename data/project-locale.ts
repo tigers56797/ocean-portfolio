@@ -61,6 +61,19 @@ const zhProjects: Record<string, ProjectLocaleFields> = {
     description: "準備中…",
     tag: "探索中",
   },
+  tsumu: {
+    meta: "金融科技 · 個人財務",
+    title: "TSUMU 養錢",
+    description:
+      "將複雜的財務資訊轉化為清晰、直覺且可持續的資產管理體驗，協助使用者理解財務現況，建立長期資產成長策略。",
+    tag: "案例研究",
+    heroHeadline: "慢慢養錢，\n財富自由。",
+    heroSupportNote: "產品設計師與開發者",
+    heroPrimaryCta: {
+      label: "前往 App",
+      href: "https://tsumu-dusky.vercel.app/",
+    },
+  },
   moss: {
     meta: "粉絲與票券管理",
     title: "Moss",

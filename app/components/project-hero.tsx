@@ -45,7 +45,6 @@ function ProductHero({ project }: ProjectHeroProps) {
   const isMoss = project.slug === "moss";
   const showMascots = isKodo && (primary || secondary);
   const heroVisuals = project.heroVisuals?.filter(Boolean) ?? [];
-  const hasRightVisual = Boolean(project.heroVisual) || heroVisuals.length > 0;
 
   const shellTone = isMoss
     ? "from-[#f7f5fb] via-[#fffdf8] to-[#efeaf8]"
@@ -77,11 +76,7 @@ function ProductHero({ project }: ProjectHeroProps) {
           />
 
           <div
-            className={`relative grid items-center gap-10 lg:gap-6 xl:gap-8 ${
-              hasRightVisual
-                ? "lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)]"
-                : "lg:grid-cols-1"
-            }`}
+            className="relative grid items-center gap-10 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:gap-6 xl:gap-8"
           >
             <div className="relative min-w-0 max-w-xl">
               <div className="relative z-[1]">
@@ -186,7 +181,28 @@ function ProductHero({ project }: ProjectHeroProps) {
               </div>
             </div>
 
-            {heroVisuals.length > 0 ? (
+            {project.slug === "tsumu" && heroVisuals.length > 0 ? (
+              <div className="mx-auto flex w-full items-center justify-center gap-6 lg:min-h-[26rem]">
+                {heroVisuals.slice(0, 2).map((src, index) => (
+                  <div
+                    key={src}
+                    className="w-[8.25rem] shrink-0 rounded-[1.35rem] border-[3px] border-[#1c1c1c] bg-[#1c1c1c] p-[3px] shadow-[0_18px_32px_-18px_rgba(40,50,40,0.45)] sm:w-[9rem]"
+                  >
+                    <div className="overflow-hidden rounded-[1.05rem] bg-[#f7f3ed]">
+                      <Image
+                        src={src}
+                        alt={project.heroAlt ? `${project.heroAlt} ${index + 1}` : `${project.title} ${index + 1}`}
+                        width={470}
+                        height={1024}
+                        priority={index === 0}
+                        className="h-auto w-full object-contain"
+                        sizes="140px"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : heroVisuals.length > 0 ? (
               <div className="relative mx-auto flex w-full max-w-[22rem] items-center justify-center sm:max-w-[24rem] lg:max-w-[27rem]">
                 <div className="product-hero-moss-stage relative mx-auto aspect-[5/4] w-full">
                   {heroVisuals.slice(0, 2).map((src, index) => {

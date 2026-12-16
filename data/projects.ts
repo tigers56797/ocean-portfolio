@@ -823,6 +823,28 @@ export const projects: Project[] = [
     ],
     content: [],
   },
+  {
+    slug: "tsumu",
+    featured: true,
+    meta: "FinTech · Personal Finance",
+    title: "TSUMU",
+    description:
+      "Turns complex financial information into a clear, intuitive, and sustainable asset-management experience, so people can understand where they stand and build a long-term growth strategy.",
+    tag: "Case study",
+    tagStyle: "bg-[#e8f0e8] text-[#3d5c3d]",
+    frame: "from-[#f3f0eb] via-[#eae4dc] to-[#ddd5cb]",
+    cardImage: "/養錢作品/封面.png",
+    heroLayout: "product",
+    heroVisuals: ["/images/tsumu/hero-home.jpg", "/images/tsumu/hero-net-worth.png"],
+    heroHeadline: "慢慢養錢，\n財富自由。",
+    heroSupportNote: "Product Designer & Developer",
+    heroPrimaryCta: {
+      label: "Open the app",
+      href: "https://tsumu-dusky.vercel.app/",
+    },
+    heroAlt: "TSUMU 養錢",
+    content: [],
+  },
 ];
 
 export function getFeaturedProjects(locale: Locale = "en"): Project[] {
