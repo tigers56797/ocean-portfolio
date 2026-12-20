@@ -61,6 +61,23 @@ const zhProjects: Record<string, ProjectLocaleFields> = {
     description: "準備中…",
     tag: "探索中",
   },
+  "travel-journal": {
+    meta: "旅遊科技 · 智慧旅程管理",
+    title: "行旅手帳",
+    description:
+      "整合旅遊規劃、地圖行程、票券管理、旅行記帳、出入境準備與旅途紀錄，讓分散的旅行資訊成為完整且連貫的旅行管理體驗。",
+    tag: "案例研究",
+    heroHeadline: "把每一次出發，\n收藏成故事。",
+    heroSupportNote: "產品設計師與開發者",
+    heroPrimaryCta: {
+      label: "前往 App",
+      href: "https://tabi-journal-ocean.antiquewatermelon17.chatgpt.site",
+    },
+    heroSecondaryCta: {
+      label: "官方網站",
+      href: "https://oreory-studio.vercel.app/travel-journal",
+    },
+  },
   tsumu: {
     meta: "金融科技 · 個人財務",
     title: "TSUMU 養錢",
@@ -72,6 +89,10 @@ const zhProjects: Record<string, ProjectLocaleFields> = {
     heroPrimaryCta: {
       label: "前往 App",
       href: "https://tsumu-dusky.vercel.app/",
+    },
+    heroSecondaryCta: {
+      label: "官方網站",
+      href: "https://oreory-studio.vercel.app/tsumu",
     },
   },
   moss: {

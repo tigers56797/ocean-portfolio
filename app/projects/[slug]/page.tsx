@@ -4,7 +4,7 @@ import { BackToTop } from "@/app/components/back-to-top";
 import { ProjectBackSection, ProjectCtaSection } from "@/app/components/project-page-sections";
 import { ProjectContent } from "@/app/components/project-content";
 import { ProjectGallerySwitcher } from "@/app/components/project-gallery-switcher";
-import { TsumuCaseStudy } from "@/app/components/tsumu-case-study";
+import { TsumuCaseStudy, travelJournalSections } from "@/app/components/tsumu-case-study";
 import { ProjectHero } from "@/app/components/project-hero";
 import { ProjectNav } from "@/app/components/project-nav";
 import { getAllProjectSlugs, getProjectBySlug, getProjectCtas } from "@/data/projects";
@@ -56,6 +56,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
             {project.slug === "tsumu" ? (
               <TsumuCaseStudy />
+            ) : project.slug === "travel-journal" ? (
+              <TsumuCaseStudy
+                imageDir="/images/travel-journal"
+                sections={travelJournalSections}
+                imagesOnly
+              />
             ) : project.galleryViews && project.galleryViews.length > 0 ? (
               <div id="gallery" className="mt-16 scroll-mt-28 md:mt-20">
                 <ProjectGallerySwitcher

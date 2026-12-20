@@ -301,7 +301,7 @@ export const projects: Project[] = [
   },
   {
     slug: "Tripow",
-    featured: true,
+    featured: false,
     meta: "Travel Platform · Social discovery",
     title: "Tripow",
     description:
@@ -452,7 +452,7 @@ export const projects: Project[] = [
   },
   {
     slug: "Together",
-    featured: true,
+    featured: false,
     meta: "Relationship App · Couples & memories",
     title: "Together",
     description:
@@ -842,17 +842,61 @@ export const projects: Project[] = [
       label: "Open the app",
       href: "https://tsumu-dusky.vercel.app/",
     },
+    heroSecondaryCta: {
+      label: "Official site",
+      href: "https://oreory-studio.vercel.app/tsumu",
+    },
     heroAlt: "TSUMU 養錢",
+    content: [],
+  },
+  {
+    slug: "travel-journal",
+    featured: true,
+    meta: "Travel Tech · Smart Travel Management",
+    title: "Travel Journal",
+    description:
+      "An all-in-one travel management platform that brings itineraries, maps, tickets, expenses, travel preparations and memories together in one seamless experience.",
+    tag: "Case study",
+    tagStyle: "bg-[#e7efe8] text-[#2f5d4a]",
+    frame: "from-[#f7f1e6] via-[#efe4d4] to-[#d9e4d8]",
+    cardImage: "/images/travel-journal/cover.png",
+    heroLayout: "product",
+    heroVisual: "/images/travel-journal/cover.png",
+    heroHeadline: "把每一次出發，\n收藏成故事。",
+    heroSupportNote: "Product Designer & Developer",
+    heroPrimaryCta: {
+      label: "Open the app",
+      href: "https://tabi-journal-ocean.antiquewatermelon17.chatgpt.site",
+    },
+    heroSecondaryCta: {
+      label: "Official site",
+      href: "https://oreory-studio.vercel.app/travel-journal",
+    },
+    heroAlt: "行旅手帳 Travel Journal",
     content: [],
   },
 ];
 
+const homepageOrder = ["tsumu", "kodo", "travel-journal"];
+const listOrder = ["tsumu", "travel-journal"];
+
+function orderProjects(list: Project[], order: string[]) {
+  const head = order
+    .map((slug) => list.find((project) => project.slug === slug))
+    .filter((project): project is Project => Boolean(project));
+  const rest = list.filter((project) => !order.includes(project.slug));
+  return [...head, ...rest];
+}
+
 export function getFeaturedProjects(locale: Locale = "en"): Project[] {
-  return projects.filter((p) => p.featured).map((p) => localizeProject(p, locale));
+  return orderProjects(
+    projects.filter((p) => p.featured),
+    homepageOrder,
+  ).map((p) => localizeProject(p, locale));
 }
 
 export function getAllProjects(locale: Locale = "en"): Project[] {
-  return projects.map((p) => localizeProject(p, locale));
+  return orderProjects(projects, listOrder).map((p) => localizeProject(p, locale));
 }
 
 export function getProjectBySlug(slug: string, locale: Locale = "en"): Project | undefined {

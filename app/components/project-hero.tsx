@@ -43,12 +43,15 @@ function ProductHero({ project }: ProjectHeroProps) {
   const headline = project.heroHeadline ?? project.title;
   const isKodo = project.slug === "kodo";
   const isMoss = project.slug === "moss";
+  const isTravel = project.slug === "travel-journal";
   const showMascots = isKodo && (primary || secondary);
   const heroVisuals = project.heroVisuals?.filter(Boolean) ?? [];
 
   const shellTone = isMoss
     ? "from-[#f7f5fb] via-[#fffdf8] to-[#efeaf8]"
-    : "from-[#f7faf7] via-[#fffdf8] to-[#eef5ef]";
+    : isTravel
+      ? "from-[#f7f1e6] via-[#fffdf8] to-[#e7efe8]"
+      : "from-[#f7faf7] via-[#fffdf8] to-[#eef5ef]";
   const glowTone = isMoss
     ? "bg-[radial-gradient(circle,rgba(120,100,170,0.2)_0%,rgba(120,100,170,0)_68%)]"
     : "bg-[radial-gradient(circle,rgba(90,150,120,0.22)_0%,rgba(90,150,120,0)_68%)]";
@@ -240,8 +243,8 @@ function ProductHero({ project }: ProjectHeroProps) {
                   <Image
                     src={project.heroVisual}
                     alt={project.heroAlt ?? `${project.title} — product preview`}
-                    width={1600}
-                    height={1200}
+                    width={project.slug === "travel-journal" ? 1672 : 1600}
+                    height={project.slug === "travel-journal" ? 941 : 1200}
                     priority
                     className="h-auto w-full object-contain drop-shadow-[0_28px_48px_-24px_rgba(30,60,45,0.35)]"
                     sizes="(max-width: 1024px) 100vw, 720px"
