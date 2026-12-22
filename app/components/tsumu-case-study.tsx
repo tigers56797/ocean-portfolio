@@ -57,6 +57,7 @@ const sections: CaseSection[] = [
       shot("7a.png"),
       shot("7b.png"),
       shot("7C.png", slide),
+      shot("7d.png", slide),
       shot("8a.png"),
       shot("8b.png"),
       shot("ui1.png", { width: 1024, height: 576 }),
